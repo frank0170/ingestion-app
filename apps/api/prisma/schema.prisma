@@ -44,6 +44,39 @@ model OutboxEvent {
   @@map("outbox_events")
 }
 
+model InventoryItem {
+  id                String               @id @default(uuid())
+  productId         String               @unique
+  availableQuantity Int
+  reservedQuantity  Int                  @default(0)
+  version           Int                  @default(0)
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+  reservations      StockReservation[]
+
+  @@map("inventory_items")
+}
+
+model StockReservation {
+  id              String            @id @default(uuid())
+  orderId         String
+  productId       String
+  quantity        Int
+  status          ReservationStatus @default(PENDING)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  inventoryItem   InventoryItem     @relation(fields: [productId], references: [productId])
+
+  @@map("stock_reservations")
+}
+
+enum ReservationStatus {
+  PENDING
+  CONFIRMED
+  RELEASED
+}
+
+
 enum OrderStatus {
   PENDING
   CONFIRMED

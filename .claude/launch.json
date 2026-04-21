@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "blockarch-site",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "/Users/frank/testing-dev/blockarhc-site-primary", "run", "dev"],
+      "port": 5173
+    },
+    {
+      "name": "ingestion-api",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "api"],
+      "port": 3000
+    }
+  ]
+}

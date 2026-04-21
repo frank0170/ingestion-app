@@ -9,7 +9,7 @@ import {
 import { Request, Response } from 'express';
 import { DomainException } from '../exceptions/domain.exception';
 import { NotFoundException } from '../exceptions/not-found.exception';
-
+import { ConcurrencyException } from '../exceptions/concurrency.exception';
 @Catch()
 export class GlobalExceptionFilter implements ExceptionFilter {
   private readonly logger = new Logger(GlobalExceptionFilter.name);
@@ -54,6 +54,13 @@ export class GlobalExceptionFilter implements ExceptionFilter {
     if (exception instanceof NotFoundException) {
       return {
         status: HttpStatus.NOT_FOUND,
+        message: exception.message,
+      };
+    }
+
+    if (exception instanceof ConcurrencyException) {
+      return {
+        status: HttpStatus.CONFLICT,
         message: exception.message,
       };
     }

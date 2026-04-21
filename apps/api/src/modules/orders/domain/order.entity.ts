@@ -52,6 +52,10 @@ export class Order extends AggregateRoot<OrderProps> {
       occurredAt: new Date(),
       customerId: props.customerId,
       totalAmount: props.totalAmount,
+      items: props.items.map((item) => ({
+        productId: item.productId,
+        quantity: item.quantity,
+      })),
     };
 
     order.addDomainEvent(event);
